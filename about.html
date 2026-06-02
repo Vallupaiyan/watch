@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAWA - About Us | Luxury Timepieces</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="navbar"></div>
+
+    <section class="about">
+        <div class="about-content">
+            <div class="about-text reveal">
+                <div class="about-label">Our Story</div>
+                <h1>About Our Watches</h1>
+                <p>
+                    Welcome to <strong>MAWA</strong>, where elegance meets precision. 
+                    We believe a watch is more than just a timepiece — it is a symbol of style, 
+                    confidence, and unparalleled craftsmanship.
+                </p>
+                <p>
+                    Our collection features premium luxury watches designed for modern lifestyles. 
+                    Every watch is carefully crafted with high-quality materials, ensuring durability, 
+                    accuracy, and timeless beauty that transcends generations.
+                </p>
+                <p>
+                    Whether you're looking for a classic design, a sporty chronograph, or a luxury 
+                    statement piece, we bring you watches that complement every occasion and elevate 
+                    your personal style.
+                </p>
+                <a href="collection.html" class="about-btn">
+                    <i class="fa-solid fa-arrow-right"></i> Explore Collection
+                </a>
+            </div>
+
+            <div class="about-image reveal">
+                <img src="asset/hand image.webp" alt="Luxury Watch">
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section style="background: var(--darker); padding: 80px 8%; text-align: center;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto;">
+            <div class="reveal">
+                <div style="font-size: 48px; color: var(--primary); font-weight: 800; font-family: 'Playfair Display', serif;">500+</div>
+                <p style="color: #aaa; margin-top: 10px;">Premium Watches</p>
+            </div>
+            <div class="reveal">
+                <div style="font-size: 48px; color: var(--primary); font-weight: 800; font-family: 'Playfair Display', serif;">50K+</div>
+                <p style="color: #aaa; margin-top: 10px;">Happy Customers</p>
+            </div>
+            <div class="reveal">
+                <div style="font-size: 48px; color: var(--primary); font-weight: 800; font-family: 'Playfair Display', serif;">15+</div>
+                <p style="color: #aaa; margin-top: 10px;">Years Experience</p>
+            </div>
+            <div class="reveal">
+                <div style="font-size: 48px; color: var(--primary); font-weight: 800; font-family: 'Playfair Display', serif;">100%</div>
+                <p style="color: #aaa; margin-top: 10px;">Authentic Products</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer"></div>
+
+    <script>
+        fetch("navbar.html")
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById("navbar").innerHTML = data;
+            });
+
+        fetch("footer.html")
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById("footer").innerHTML = data;
+            });
+
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        window.addEventListener('scroll', reveal);
+        reveal();
+    </script>
+</body>
+</html>"""
+
+

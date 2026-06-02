@@ -1,0 +1,48 @@
+
+<nav class="navbar" id="navbar">
+    <a href="index.html" class="logo">MAWA</a>
+    
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li class="dropdown">
+            <a href="collection.html">Collections</a>
+            <div class="dropdown-content">
+                <a href="ROLEX.html">Rolex</a>
+                <a href="fossil.html">Fossil</a>
+                <a href="titan.html">Titan</a>
+            </div>
+        </li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+    
+    <div class="icons">
+        <a href="#" title="Search">🔍</a>
+        <a href="#" title="Account">👤</a>
+        <a href="#" class="cart-icon" title="Cart">
+            🛒
+            <span class="cart-count">0</span>
+        </a>
+    </div>
+    
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+</nav>
+
+<script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+        const navbar = document.getElementById('navbar');
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+    
+    function toggleMobileMenu() {
+        const navLinks = document.querySelector('.nav-links');
+        navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+    }
+</script>
+

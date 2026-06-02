@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAWA - Shop | Luxury Watches</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="navbar"></div>
+
+    <section class="shop-hero">
+        <div class="hero-badge">Premium Selection</div>
+        <h1>Our Watches</h1>
+        <p>Explore our curated collection of world-class timepieces from the most prestigious brands.</p>
+    </section>
+
+    <div class="shop-container">
+        <div class="watch-card reveal">
+            <img src="asset/w9.jpeg" alt="Rolex Submariner">
+            <h3>Rolex Submariner</h3>
+            <p>₹15,000</p>
+            <button onclick="addToCart()">Buy Now</button>
+        </div>
+        
+        <div class="watch-card reveal">
+            <img src="asset/f2.jpeg" alt="Omega Speedmaster">
+            <h3>Omega Speedmaster</h3>
+            <p>₹12,000</p>
+            <button onclick="addToCart()">Buy Now</button>
+        </div>
+        
+        <div class="watch-card reveal">
+            <img src="asset/w4.jpeg" alt="Titan Elite">
+            <h3>Titan Elite</h3>
+            <p>₹8,000</p>
+            <button onclick="addToCart()">Buy Now</button>
+        </div>
+        
+        <div class="watch-card reveal">
+            <img src="asset/w5.jpeg" alt="Cosmograph Daytona">
+            <h3>Cosmograph Daytona</h3>
+            <p>₹5,420,000</p>
+            <button onclick="addToCart()">Buy Now</button>
+        </div>
+        
+        <div class="watch-card reveal">
+            <img src="asset/f5.jpeg" alt="Fossil Gen 6">
+            <h3>Fossil Gen 6</h3>
+            <p>₹25,000</p>
+            <button onclick="addToCart()">Buy Now</button>
+        </div>
+        
+        <div class="watch-card reveal">
+            <img src="asset/w11.jpeg" alt="Day-Date 40">
+            <h3>Day-Date 40</h3>
+            <p>₹4,450,000</p>
+            <button onclick="addToCart()">Buy Now</button>
+        </div>
+    </div>
+
+    <div id="footer"></div>
+
+    <script>
+        fetch("navbar.html")
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById("navbar").innerHTML = data;
+            });
+
+        fetch("footer.html")
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById("footer").innerHTML = data;
+            });
+
+        let cartCount = 0;
+        function addToCart() {
+            cartCount++;
+            const cartBadge = document.querySelector('.cart-count');
+            if (cartBadge) cartBadge.textContent = cartCount;
+            
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed; top: 100px; right: 30px; 
+                background: var(--primary); color: var(--dark); 
+                padding: 15px 25px; border-radius: 10px; 
+                font-weight: 600; z-index: 10000; 
+                animation: slideIn 0.3s ease;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            `;
+            notification.innerHTML = '<i class="fa-solid fa-check-circle"></i> Added to cart!';
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 2000);
+        }
+
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        window.addEventListener('scroll', reveal);
+        reveal();
+    </script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAWA - Titan Collection | Luxury Watches</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="navbar"></div>
+
+    <section class="shop-hero">
+        <div class="hero-badge">Indian Excellence</div>
+        <h1>Titan Collection</h1>
+        <p>India's most beloved watch brand. Crafted with precision and passion since 1987.</p>
+    </section>
+
+    <section class="products" style="padding-top: 40px;">
+        <div class="product-container">
+            <div class="product-card reveal">
+                <img src="asset/tit1.webp" alt="Titan Edge">
+                <h3>Titan Edge</h3>
+                <p>₹ 8,995</p>
+                <div class="stars">★ ★ ★ ★ ★</div>
+                <button class="add-cart" onclick="addToCart()">Add to Cart</button>
+            </div>
+            
+            <div class="product-card reveal">
+                <img src="asset/tit2.webp" alt="Titan Octane">
+                <h3>Titan Octane</h3>
+                <p>₹ 6,495</p>
+                <div class="stars">★ ★ ★ ★ ★</div>
+                <button class="add-cart" onclick="addToCart()">Add to Cart</button>
+            </div>
+            
+            <div class="product-card reveal">
+                <img src="asset/tit3.webp" alt="Titan Raga">
+                <h3>Titan Raga</h3>
+                <p>₹ 5,995</p>
+                <div class="stars">★ ★ ★ ★ ★</div>
+                <button class="add-cart" onclick="addToCart()">Add to Cart</button>
+            </div>
+            
+            <div class="product-card reveal">
+                <img src="asset/tit4.webp" alt="Titan Neo">
+                <h3>Titan Neo</h3>
+                <p>₹ 3,495</p>
+                <div class="stars">★ ★ ★ ★ ★</div>
+                <button class="add-cart" onclick="addToCart()">Add to Cart</button>
+            </div>
+            
+            <div class="product-card reveal">
+                <img src="asset/tit5.webp" alt="Titan Karishma">
+                <h3>Titan Karishma</h3>
+                <p>₹ 2,995</p>
+                <div class="stars">★ ★ ★ ★ ★</div>
+                <button class="add-cart" onclick="addToCart()">Add to Cart</button>
+            </div>
+            
+            <div class="product-card reveal">
+                <img src="asset/tit6.webp" alt="Titan Smart">
+                <h3>Titan Smart</h3>
+                <p>₹ 7,995</p>
+                <div class="stars">★ ★ ★ ★ ★</div>
+                <button class="add-cart" onclick="addToCart()">Add to Cart</button>
+            </div>
+            
+            <div class="product-card reveal">
+                <img src="asset/tit7.webp" alt="Titan Regalia">
+                <h3>Titan Regalia</h3>
+                <p>₹ 12,995</p>
+                <div class="stars">★ ★ ★ ★ ★</div>
+                <button class="add-cart" onclick="addToCart()">Add to Cart</button>
+            </div>
+            
+            <div class="product-card reveal">
+                <img src="asset/tit8.webp" alt="Titan Purple">
+                <h3>Titan Purple</h3>
+                <p>₹ 4,995</p>
+                <div class="stars">★ ★ ★ ★ ★</div>
+                <button class="add-cart" onclick="addToCart()">Add to Cart</button>
+            </div>
+        </div>
+        
+        <a href="shop.html" class="view-all">View All Products</a>
+    </section>
+
+    <div id="footer"></div>
+
+    <script>
+        fetch("navbar.html")
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById("navbar").innerHTML = data;
+            });
+
+        fetch("footer.html")
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById("footer").innerHTML = data;
+            });
+
+        let cartCount = 0;
+        function addToCart() {
+            cartCount++;
+            const cartBadge = document.querySelector('.cart-count');
+            if (cartBadge) cartBadge.textContent = cartCount;
+            
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed; top: 100px; right: 30px; 
+                background: var(--primary); color: var(--dark); 
+                padding: 15px 25px; border-radius: 10px; 
+                font-weight: 600; z-index: 10000; 
+                animation: slideIn 0.3s ease;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            `;
+            notification.innerHTML = '<i class="fa-solid fa-check-circle"></i> Added to cart!';
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 2000);
+        }
+
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        window.addEventListener('scroll', reveal);
+        reveal();
+    </script>
+</body>
+</html>
